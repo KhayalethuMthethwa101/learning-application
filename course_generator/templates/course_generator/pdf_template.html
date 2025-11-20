@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        h4 {
+            color: #8e44ad;
+            margin-top: 20px;
+        }
+
+        .meta {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .lesson {
+            margin-bottom: 30px;
+        }
+
+        .lesson-content {
+            margin-top: 10px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{{ course.topic }}</h1>
+    <div class="meta">
+        Generated for: {{ course.user.learner_profile.role }}<br>
+        Date: {{ course.created_at|date:"F j, Y" }}
+    </div>
+
+    <div class="content">
+        <h2>Course Roadmap & Content</h2>
+        {% for module in course.modules.all %}
+        <div class="module">
+            <h3>Week {{ module.week_number }}: {{ module.title }}</h3>
+            <p><em>{{ module.description }}</em></p>
+
+            {% for lesson in module.lessons.all %}
+            <div class="lesson">
+                <h4>Day {{ lesson.order }}: {{ lesson.title }}</h4>
+                <div class="lesson-content">
+                    {% if lesson.content %}
+                    {{ lesson.content|safe }}
+                    {% else %}
+                    <p><em>Content pending generation...</em></p>
+                    {% endif %}
+                </div>
+                <hr>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="page-break-after: always;"></div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

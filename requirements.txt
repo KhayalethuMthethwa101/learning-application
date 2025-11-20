@@ -1,0 +1,9 @@
+django
+google-generativeai
+scholarly
+matplotlib
+seaborn
+weasyprint
+markdown
+requests
+pillow

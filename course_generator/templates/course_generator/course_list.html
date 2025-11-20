@@ -1,0 +1,72 @@
+{% extends 'course_generator/base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">My Courses</h1>
+        <a href="{% url 'course_dashboard' %}"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded">
+            + New Course
+        </a>
+    </div>
+
+    {% if courses %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for course in courses %}
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-xl font-semibold text-indigo-600 truncate" title="{{ course.topic }}">
+                        {{ course.topic }}
+                    </h2>
+                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                        {{ course.created_at|date:"M d, Y" }}
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                        <span>Progress</span>
+                        <span>{{ course.calculate_progress }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-indigo-600 h-2 rounded-full" style="width: {{ course.calculate_progress }}%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mt-4">
+                    <a href="{% url 'course_dashboard' %}?course_id={{ course.id }}"
+                        class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        Continue Learning →
+                    </a>
+                    <a href="{% url 'export_course_pdf' course.id %}" class="text-gray-500 hover:text-gray-700"
+                        title="Download PDF">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 bg-white rounded-lg shadow">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No courses yet</h3>
+        <p class="mt-1 text-sm text-gray-500">Get started by creating your first personalized course.</p>
+        <div class="mt-6">
+            <a href="{% url 'course_dashboard' %}"
+                class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Create Course
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

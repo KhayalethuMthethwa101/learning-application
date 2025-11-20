@@ -1,0 +1,67 @@
+{% extends 'course_generator/base.html' %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-2xl font-bold mb-4">Generate New Course</h2>
+        <form action="{% url 'request_course' %}" method="post" class="flex gap-4">
+            {% csrf_token %}
+            <input type="text" name="topic" placeholder="Enter a topic (e.g. Advanced Quantum Computing)"
+                class="flex-1 shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                required>
+            <button type="submit"
+                class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Generate Course
+            </button>
+        </form>
+    </div>
+
+    {% if active_course %}
+    <div class="bg-white p-6 rounded-lg shadow">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-indigo-900">{{ active_course.topic }}</h1>
+            <a href="{% url 'export_course_pdf' active_course.id %}"
+                class="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded">
+                Download PDF Report
+            </a>
+        </div>
+
+        <div class="mb-6">
+            <h3 class="text-lg font-semibold mb-2">Ingested Research</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600">
+                {% for paper in active_course.research_papers.all %}
+                <li><a href="{{ paper.url }}" target="_blank" class="text-blue-600 hover:underline">{{ paper.title
+                        }}</a> ({{ paper.authors }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="space-y-8">
+            {% for module in active_course.modules.all %}
+            <div class="border-l-4 border-indigo-500 pl-4">
+                <h3 class="text-xl font-bold text-gray-800">{{ module.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ module.description }}</p>
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {% for lesson in module.lessons.all %}
+                    <a href="{% url 'lesson_detail' lesson.id %}"
+                        class="block p-4 border rounded hover:bg-indigo-50 transition duration-150 {% if lesson.is_completed %}bg-green-50 border-green-200{% endif %}">
+                        <div class="flex justify-between items-center">
+                            <span class="font-medium">Day {{ lesson.order }}: {{ lesson.title }}</span>
+                            {% if lesson.is_completed %}
+                            <span class="text-green-600">✓</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-12 text-gray-500">
+        No active course. Generate one above!
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
