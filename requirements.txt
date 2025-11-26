@@ -7,3 +7,5 @@ weasyprint
 markdown
 requests
 pillow
+djangorestframework
+drf-spectacular

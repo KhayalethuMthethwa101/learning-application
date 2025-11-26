@@ -13,8 +13,13 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+import logging
 
 load_dotenv()
+# Verify that GOOGLE_API_KEY is set for Gemini client
+if not os.getenv("GOOGLE_API_KEY"):
+    logging.warning("GOOGLE_API_KEY not set. Gemini AI features will be disabled.")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
